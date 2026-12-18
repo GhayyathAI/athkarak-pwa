@@ -408,7 +408,19 @@ async function openSurah(n){
 $('quranText').classList.remove('hidden');$('quranText').innerHTML='جارٍ تحميل السورة...';$('surahList').classList.add('hidden');
 try{
 let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`);let j=await r.json();
-$('quranText').innerHTML='<button class="btn secondary" onclick="$(\\'surahList\\').classList.remove(\\'hidden\\');$(\\'quranText\\').classList.add(\\'hidden\\')">رجوع للسور</button><h2 class="section-title">'+j.data.name+'</h2>';
+$('quranText').innerHTML='';
+let backButton=document.createElement('button');
+backButton.className='btn secondary';
+backButton.textContent='رجوع للسور';
+backButton.addEventListener('click',()=>{
+  $('surahList').classList.remove('hidden');
+  $('quranText').classList.add('hidden');
+});
+$('quranText').append(backButton);
+let surahTitle=document.createElement('h2');
+surahTitle.className='section-title';
+surahTitle.textContent=j.data.name;
+$('quranText').append(surahTitle);
 j.data.ayahs.forEach(a=>{let p=document.createElement('p');p.className='arabic card';p.textContent=a.text+' ۞';$('quranText').append(p)});
 }catch(e){$('quranText').textContent='تعذر تحميل السورة.'}
 }
