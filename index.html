@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073e32">
+<meta name="description" content="أذكارك - رفيقك اليومي للأذكار والقرآن والصلاة">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>أذكارك | رفيقك إلى الطمأنينة</title>
+<style>
+:root{--bg:#f5f6ef;--card:#fff;--text:#193c31;--muted:#77877e;--primary:#08765a;--gold:#c9a65a;--line:#e6eadd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.9;transition:.3s}
+body.dark{--bg:#101d19;--card:#1c3028;--text:#f0f3e8;--muted:#b3c0b5;--line:#34473d;--primary:#56b895}
+body.blue{--bg:#edf3f8;--card:#fff;--text:#18364b;--primary:#286b96;--gold:#c3a45c}
+body.purple{--bg:#f5f0f8;--card:#fff;--text:#493454;--primary:#79528d}
+header{background:linear-gradient(135deg,#063b30,#08765a);color:white;padding:27px 20px 35px;border-radius:0 0 28px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:bold}.brand small{display:block;font-size:11px;color:#d5e7d9}
+.hero{margin-top:25px}.hero h1{font-size:25px;margin:5px 0}.hero p{color:#e0eee4;margin:0}
+.container{padding:17px;max-width:850px;margin:auto}
+.section-title{font-size:19px;font-weight:bold;margin:22px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 14px #00000008}
+.tile{cursor:pointer;min-height:112px;display:flex;flex-direction:column;justify-content:space-between}
+.tile .emoji{font-size:28px}.tile strong{font-size:15px}
+button,select{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:13px;background:var(--primary);color:white;padding:10px 16px}
+.secondary{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:20px;padding:8px 14px}
+.tabs button.active{background:var(--primary);color:white}
+.item{margin:12px 0;padding:18px}.arabic{font-size:23px;line-height:2.1;text-align:center;color:var(--text)}
+.note{text-align:center;color:var(--muted);font-size:13px}
+.counter{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.count{width:58px;height:58px;border-radius:50%;background:var(--primary);color:white;border:0;font-size:22px}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+input,select{background:var(--bg);color:var(--text);border:1px solid var(--line);padding:11px;border-radius:12px;max-width:100%}
+.prayer-row{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line)}
+.illustration{height:155px;border-radius:16px;background:linear-gradient(145deg,#e8f1e7,#d2e4d5);display:grid;place-items:center;overflow:hidden;margin:12px 0}
+body.dark .illustration{background:#263d32}
+.figure{position:relative;width:65px;height:105px}
+.figure:before{content:"";position:absolute;width:42px;height:42px;background:#b98e69;border-radius:50%;top:0;left:11px}
+.figure:after{content:"";position:absolute;top:38px;left:4px;width:57px;height:65px;background:#f6f1df;border-radius:22px 22px 7px 7px}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+a{color:var(--primary)}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+<div class="brand">☾ أذكارك <small>رفيقك إلى الطمأنينة</small></div>
+<button class="btn secondary" id="install" hidden>＋ تثبيت التطبيق</button>
+</div>
+<div class="hero">
+<div id="date">أهلاً بك في أذكارك</div>
+<h1>اذكر الله تطمئن القلوب</h1>
+<p>اجعل لسانك رطباً بذكر الله 🌿</p>
+</div>
+</header>
+<main class="container">
+<nav class="tabs" id="tabs">
+<button class="active" data-page="home">الرئيسية</button>
+<button data-page="adhkar">الأذكار</button>
+<button data-page="quran">القرآن</button>
+<button data-page="prayer">الصلاة</button>
+<button data-page="learn">تعليم الصلاة</button>
+<button data-page="hadith">الحديث</button>
+<button data-page="settings">الإعدادات</button>
+</nav>
+
+<section id="home">
+<div class="section-title">مرحباً بك 🌙</div>
+<div class="card">
+<div class="muted">قال الله تعالى</div>
+<div class="arabic">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
+<div class="note">سورة الرعد: 28</div>
+</div>
+<div class="section-title">أقسام التطبيق</div>
+<div class="grid">
+<div class="card tile" onclick="go('adhkar')"><span class="emoji">📿</span><strong>الأذكار اليومية</strong><span class="muted">الصباح والمساء والنوم</span></div>
+<div class="card tile" onclick="go('quran')"><span class="emoji">📖</span><strong>القرآن الكريم</strong><span class="muted">السور والآيات</span></div>
+<div class="card tile" onclick="go('prayer')"><span class="emoji">🕌</span><strong>مواقيت الصلاة</strong><span class="muted">اعرف أوقات صلاتك</span></div>
+<div class="card tile" onclick="go('learn')"><span class="emoji">🤲</span><strong>تعلم الصلاة</strong><span class="muted">خطوات الوضوء والصلاة</span></div>
+<div class="card tile" onclick="go('hadith')"><span class="emoji">✨</span><strong>الحديث الشريف</strong><span class="muted">أحاديث نبوية</span></div>
+<div class="card tile" onclick="go('settings')"><span class="emoji">⚙️</span><strong>الإعدادات</strong><span class="muted">المظهر والتواصل</span></div>
+</div>
+<div class="section-title">مواقيت الصلاة</div>
+<div class="card" id="homePrayer">اضغط على قسم الصلاة لمعرفة المواقيت حسب موقعك.</div>
+</section>
+
+<section id="adhkar" class="hidden">
+<div class="section-title">الأذكار 🌿</div>
+<div class="tabs" id="zikrTabs">
+<button class="active" data-kind="morning">الصباح</button>
+<button data-kind="evening">المساء</button>
+<button data-kind="sleep">النوم</button>
+<button data-kind="after">بعد الصلاة</button>
+</div>
+<div id="zikrList"></div>
+</section>
+
+<section id="quran" class="hidden">
+<div class="section-title">القرآن الكريم 📖</div>
+<p class="muted">اختر سورة لقراءة آياتها. يلزم الاتصال بالإنترنت لتحميل النص.</p>
+<input id="surahSearch" placeholder="ابحث عن سورة..." style="width:100%">
+<div id="surahList" class="grid" style="margin-top:12px">جارٍ تحميل السور...</div>
+<div id="quranText" class="hidden"></div>
+</section>
+
+<section id="prayer" class="hidden">
+<div class="section-title">مواقيت الصلاة 🕌</div>
+<div class="card">
+<p>اعرض المواقيت وفق موقعك الجغرافي.</p>
+<button class="btn" onclick="loadPrayer()">تحديد موقعي وحساب المواقيت</button>
+<div id="prayerResult" style="margin-top:15px">لم يتم تحديد الموقع بعد.</div>
+<p class="muted">تختلف المواقيت بحسب الموقع وطريقة الحساب. تحقق من تقويم المسجد المحلي.</p>
+</div>
+</section>
+
+<section id="learn" class="hidden">
+<div class="section-title">تعلم الوضوء والصلاة 🤲</div>
+<div class="card">
+<h3>كيفية الوضوء</h3>
+<div class="illustration"><div style="font-size:55px">💧 🚿</div></div>
+<ol>
+<li>النية والتسمية.</li><li>غسل الكفين ثلاثاً.</li>
+<li>المضمضة والاستنشاق.</li><li>غسل الوجه ثلاثاً.</li>
+<li>غسل اليدين إلى المرفقين.</li><li>مسح الرأس والأذنين.</li>
+<li>غسل القدمين إلى الكعبين.</li>
+</ol>
+<p class="muted">هذا عرض تعليمي مختصر، وتفاصيل بعض الصفات تختلف بين المذاهب.</p>
+</div>
+<div id="steps"></div>
+</section>
+
+<section id="hadith" class="hidden">
+<div class="section-title">من الحديث الشريف ✨</div>
+<div class="card item"><div class="arabic">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ»</div><p class="note">رواه البخاري ومسلم</p></div>
+<div class="card item"><div class="arabic">«مَنْ لا يَرْحَمُ لا يُرْحَمُ»</div><p class="note">رواه البخاري ومسلم</p></div>
+<div class="card item"><div class="arabic">«الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»</div><p class="note">رواه البخاري ومسلم</p></div>
+</section>
+
+<section id="settings" class="hidden">
+<div class="section-title">الإعدادات ⚙️</div>
+<div class="card">
+<h3>المظهر والثيمات</h3>
+<select id="theme">
+<option value="">أخضر زمردي</option><option value="dark">ليلي داكن</option><option value="blue">أزرق هادئ</option><option value="purple">بنفسجي</option>
+</select>
+<h3>حجم الخط</h3>
+<input type="range" min="16" max="30" value="23" id="fontSize">
+<h3>تواصل مع المطور</h3>
+<p class="muted">للشكاوى والاقتراحات والاستفسارات.</p>
+<a class="btn" style="display:inline-block;text-decoration:none" href="https://wa.me/967778480055" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+</div>
+<div class="card" style="margin-top:12px">
+<h3>عن التطبيق</h3>
+<p>أذكارك - تطبيق إسلامي يساعدك على الذكر وقراءة القرآن وتعلم الصلاة.</p>
+<p class="muted">الإصدار 1.0</p>
+</div>
+</section>
+</main>
+<footer>أذكارك © 2026 · اللهم اجعله عملاً نافعاً</footer>
+<script>
+const $=id=>document.getElementById(id);
+function go(page){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+$(page).classList.remove('hidden');
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+window.scrollTo(0,0);
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+$('date').textContent=new Intl.DateTimeFormat('ar',{dateStyle:'full'}).format(new Date());
+const data={
+morning:[
+['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.','مرة واحدة'],
+['اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.','مرة واحدة'],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.','ثلاث مرات'],
+['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.','مائة مرة']
+],
+evening:[
+['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.','مرة واحدة'],
+['اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.','مرة واحدة'],
+['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.','ثلاث مرات']
+],
+sleep:[
+['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.','مرة واحدة'],
+['سُبْحَانَ اللَّهِ.','ثلاث وثلاثون مرة'],
+['الْحَمْدُ لِلَّهِ.','ثلاث وثلاثون مرة'],
+['اللَّهُ أَكْبَرُ.','أربع وثلاثون مرة']
+],
+after:[
+['أَسْتَغْفِرُ اللَّهَ.','ثلاث مرات'],
+['اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.','مرة واحدة'],
+['سُبْحَانَ اللَّهِ.','ثلاث وثلاثون مرة'],
+['الْحَمْدُ لِلَّهِ.','ثلاث وثلاثون مرة'],
+['اللَّهُ أَكْبَرُ.','أربع وثلاثون مرة']
+]};
+function renderZikr(kind){
+$('zikrList').innerHTML='';
+data[kind].forEach(([txt,repeat],i)=>{
+let n=0,el=document.createElement('div');el.className='card item';
+el.innerHTML=`<div class="arabic"></div><p class="note"></p><div class="counter"><button class="count">0</button><button class="btn secondary reset">إعادة</button></div>`;
+el.querySelector('.arabic').textContent=txt;
+el.querySelector('.note').textContent=repeat;
+let c=el.querySelector('.count');
+c.onclick=()=>{n++;c.textContent=n;if(n>=parseInt(repeat)||n>=100)c.style.background='#c49b49'};
+el.querySelector('.reset').onclick=()=>{n=0;c.textContent='0';c.style.background=''};
+$('zikrList').append(el);
+});
+}
+document.querySelectorAll('#zikrTabs button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('#zikrTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderZikr(b.dataset.kind);
+});
+renderZikr('morning');
+
+const prayerNames={Fajr:'الفجر',Sunrise:'الشروق',Dhuhr:'الظهر',Asr:'العصر',Maghrib:'المغرب',Isha:'العشاء'};
+async function loadPrayer(){
+$('prayerResult').textContent='جارٍ تحديد الموقع وحساب المواقيت...';
+if(!navigator.geolocation){$('prayerResult').textContent='الموقع الجغرافي غير مدعوم.';return}
+navigator.geolocation.getCurrentPosition(async pos=>{
+try{
+let {latitude,longitude}=pos.coords;
+let r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${latitude}&longitude=${longitude}&method=4`);
+let j=await r.json();if(j.code!==200)throw Error();
+let t=j.data.timings;
+$('prayerResult').innerHTML='';
+Object.keys(prayerNames).forEach(k=>{
+let row=document.createElement('div');row.className='prayer-row';
+let a=document.createElement('strong');a.textContent=prayerNames[k];
+let b=document.createElement('span');b.textContent=t[k];
+row.append(a,b);$('prayerResult').append(row);
+});
+$('homePrayer').textContent='تم تحميل مواقيت الصلاة. افتح قسم الصلاة لعرضها.';
+}catch(e){$('prayerResult').textContent='تعذر تحميل المواقيت. تحقق من اتصال الإنترنت.'}
+},()=>{$('prayerResult').textContent='لم يتم السماح بالوصول للموقع. تحقق من أذونات المتصفح.'},{enableHighAccuracy:false,timeout:15000});
+}
+let surahs=[];
+async function loadSurahs(){
+try{
+let r=await fetch('https://api.alquran.cloud/v1/surah');let j=await r.json();surahs=j.data;showSurahs(surahs);
+}catch(e){$('surahList').textContent='تعذر تحميل السور. تحقق من الإنترنت.'}
+}
+function showSurahs(list){
+$('surahList').innerHTML='';
+list.forEach(s=>{
+let b=document.createElement('button');b.className='card tile';b.innerHTML=`<strong>${s.number}. ${s.name}</strong><span class="muted">${s.numberOfAyahs} آية · ${s.revelationType==='Meccan'?'مكية':'مدنية'}</span>`;
+b.onclick=()=>openSurah(s.number);$('surahList').append(b);
+});
+}
+$('surahSearch').oninput=()=>showSurahs(surahs.filter(s=>s.name.includes($('surahSearch').value)));
+async function openSurah(n){
+$('quranText').classList.remove('hidden');$('quranText').innerHTML='جارٍ تحميل السورة...';$('surahList').classList.add('hidden');
+try{
+let r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`);let j=await r.json();
+$('quranText').innerHTML='<button class="btn secondary" onclick="$(\\'surahList\\').classList.remove(\\'hidden\\');$(\\'quranText\\').classList.add(\\'hidden\\')">رجوع للسور</button><h2 class="section-title">'+j.data.name+'</h2>';
+j.data.ayahs.forEach(a=>{let p=document.createElement('p');p.className='arabic card';p.textContent=a.text+' ۞';$('quranText').append(p)});
+}catch(e){$('quranText').textContent='تعذر تحميل السورة.'}
+}
+loadSurahs();
+
+const steps=[
+['النية وتكبيرة الإحرام','استقبل القبلة وانْوِ الصلاة بقلبك، ثم قل: الله أكبر.'],
+['القيام والقراءة','اقرأ دعاء الاستفتاح إن شئت، ثم الفاتحة وما تيسر من القرآن.'],
+['الركوع','قل الله أكبر واركع، وقل: سبحان ربي العظيم.'],
+['الرفع من الركوع','قل: سمع الله لمن حمده، ربنا ولك الحمد.'],
+['السجود','اسجد على الأعضاء السبعة وقل: سبحان ربي الأعلى.'],
+['الجلوس بين السجدتين','قل: رب اغفر لي.'],
+['السجدة الثانية والتشهد','كرر السجود، ثم اجلس للتشهد بحسب عدد الركعات.'],
+['التسليم','اختم الصلاة بالتسليم عن اليمين وعن اليسار.']
+];
+steps.forEach((s,i)=>{
+let d=document.createElement('div');d.className='card item';
+d.innerHTML=`<div class="row"><strong>${i+1}. ${s[0]}</strong><span>🌿</span></div><div class="illustration"><div class="figure"></div></div><p>${s[1]}</p>`;
+$('steps').append(d);
+});
+$('theme').onchange=e=>{document.body.className=e.target.value;localStorage.theme=e.target.value};
+$('theme').value=localStorage.theme||'';document.body.className=$('theme').value;
+$('fontSize').oninput=e=>document.documentElement.style.setProperty('--unused','');
+$('fontSize').onchange=e=>document.querySelectorAll('.arabic').forEach(x=>x.style.fontSize=e.target.value+'px');
+let deferred;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('install').hidden=false});
+$('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true}else alert('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية.')};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

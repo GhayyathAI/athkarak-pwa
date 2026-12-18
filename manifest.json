@@ -1,0 +1,20 @@
+{
+  "name": "أذكارك | رفيقك إلى الطمأنينة",
+  "short_name": "أذكارك",
+  "description": "الأذكار والقرآن والصلاة",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6ef",
+  "theme_color": "#073e32",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
