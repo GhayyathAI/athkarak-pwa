@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#073d32">
+<meta name="description" content="أذكارك، رفيقك اليومي للقرآن الكريم والأذكار ومواقيت الصلاة.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>أذكارك | رفيقك إلى الطمأنينة</title>
+<style>
+:root{color-scheme:light;--green:#073d32;--green2:#08765a;--gold:#d8b66d;--cream:#faf8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:#193c31;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+button,a{font:inherit}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:650px;padding:25px 20px 55px;text-align:center;color:white;background:radial-gradient(ellipse at 50% 30%,#176c53 0%,#0a493a 48%,#052c25 100%)}
+.art{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.85;pointer-events:none}
+.top{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:bold}
+.brand svg{width:36px;height:36px;color:var(--gold)}
+.tag{font-size:12px;border:1px solid #d8b66d88;border-radius:30px;padding:5px 12px;color:#f3dfae}
+.content{max-width:650px;margin:65px auto 0}
+.logo{width:95px;height:95px;margin:auto auto 15px;border:1px solid #e2c77d;border-radius:28px;display:grid;place-items:center;background:#ffffff12;box-shadow:0 0 45px #d8b66d22}
+.logo svg{width:65px;height:65px;color:#f0d28d}
+h1{font-size:clamp(39px,9vw,62px);margin:8px 0;color:#f3d99c}
+.subtitle{font-size:21px;color:#fff;margin:0 0 12px}
+.description{color:#e3e9df;max-width:500px;margin:0 auto 28px;font-size:15px}
+.install{display:flex;align-items:center;justify-content:center;gap:12px;width:min(100%,340px);margin:0 auto;padding:15px 22px;border:0;border-radius:17px;background:linear-gradient(135deg,#f1d795,#c79b4f);color:#173c2e;font-weight:bold;font-size:18px;box-shadow:0 9px 28px #0004;cursor:pointer}
+.install svg{width:23px;height:23px}
+.install:disabled{opacity:.65;cursor:default}
+.hint{font-size:12px;color:#d6e2d8;margin:12px auto 0}
+.features{max-width:850px;margin:-28px auto 0;position:relative;padding:0 17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.feature{background:white;border:1px solid #e8e1cd;border-radius:19px;padding:20px 13px;text-align:center;box-shadow:0 7px 24px #153b2810}
+.feature svg{width:34px;height:34px;color:#b18a43;margin-bottom:5px}
+.feature strong{display:block;font-size:15px}
+.feature span{font-size:12px;color:#77877e}
+.about{max-width:700px;margin:35px auto;padding:0 20px;text-align:center}
+.about h2{color:#174c3b;font-size:23px}
+.about p{color:#69796f;font-size:14px}
+footer{text-align:center;padding:25px;color:#829087;font-size:12px}
+.notice{display:none;max-width:500px;margin:18px auto 0;padding:13px;border:1px solid #d8b66d88;border-radius:14px;background:#ffffff13;color:white;font-size:13px}
+.notice.show{display:block}
+.open{display:inline-block;margin-top:18px;color:#f5dfaa;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:690px}}
+@media(prefers-reduced-motion:no-preference){.lantern{transform-box:fill-box;transform-origin:top center;animation:swing 5s ease-in-out infinite alternate}.lantern:nth-of-type(2){animation-delay:-2s}@keyframes swing{to{transform:rotate(4deg)}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="art" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<pattern id="geo" width="55" height="55" patternUnits="userSpaceOnUse">
+<path d="M27 2 34 20 53 27 34 34 27 53 20 34 2 27 20 20Z" fill="none" stroke="#e4c57e" stroke-width=".8" opacity=".28"/>
+<circle cx="27" cy="27" r="6" fill="none" stroke="#e4c57e" opacity=".2"/>
+</pattern>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffedb4"/><stop offset="1" stop-color="#c4974c"/></linearGradient>
+</defs>
+<rect width="700" height="700" fill="url(#geo)"/>
+<g fill="none" stroke="url(#gold)" stroke-width="2">
+<g class="lantern" transform="translate(95 0)">
+<path d="M0 0v55m-13 0h26l-4 12h-18Zm-12 12-8 29 20 31 20-31-8-29Z" fill="#d8b66d" fill-opacity=".12"/>
+<path d="M-20 41h40M-13 56h26M0 99v10"/>
+</g>
+<g class="lantern" transform="translate(600 0)">
+<path d="M0 0v78m-13 0h26l-4 12h-18Zm-12 12-8 29 20 31 20-31-8-29Z" fill="#d8b66d" fill-opacity=".12"/>
+<path d="M-20 104h40M-13 119h26M0 140v10"/>
+</g>
+<g transform="translate(350 130)">
+<path d="M0-43a48 48 0 1 0 45 68A40 40 0 0 1 0-43Z" fill="url(#gold)" stroke="none"/>
+<path d="M74-23v15m-7-8h14M-75 30v12m-6-6h12" stroke-width="1.5"/>
+</g>
+<path d="M0 470Q0 320 120 320Q180 320 205 400Q230 290 350 290Q470 290 495 400Q520 320 580 320Q700 320 700 470" opacity=".35"/>
+<path d="M25 700V475Q25 350 150 350Q275 350 275 475V700M425 700V475Q425 350 550 350Q675 350 675 475V700" opacity=".24"/>
+</g>
+</svg>
+<div class="top">
+<div class="brand">
+<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M38 29A17 17 0 0 1 14 7a18 18 0 1 0 24 22Z"/><path d="m35 5 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/></svg>
+أذكارك
+</div>
+<span class="tag">رفيقك إلى الطمأنينة</span>
+</div>
+<div class="content">
+<div class="logo">
+<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M50 8 58 25 75 33 58 41 50 58 42 41 25 33 42 25Z" opacity=".8"/>
+<path d="M20 68Q50 35 80 68V87H20Z"/>
+<path d="M32 87V69Q50 48 68 69V87M44 87V74Q50 66 56 74V87"/>
+<path d="M12 87H88M50 58V68"/>
+</svg>
+</div>
+<h1>أذكارك</h1>
+<p class="subtitle">رفيقك اليومي في ذكر الله</p>
+<p class="description">اجعل القرآن الكريم والأذكار ومواقيت الصلاة أقرب إليك. رحلة يومية من الطمأنينة والذكر، في تطبيق واحد سهل وأنيق.</p>
+<button class="install" id="installBtn">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+<span id="btnText">تثبيت تطبيق أذكارك</span>
+</button>
+<p class="hint" id="hint">تثبيت مجاني على هاتفك من المتصفح</p>
+<div class="notice" id="notice" role="status"></div>
+<a class="open" href="./index.html">تصفح التطبيق الآن</a>
+</div>
+</header>
+<main>
+<section class="features">
+<div class="grid">
+<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5a3 3 0 0 1 3-3h13v17H7a3 3 0 0 0-3 3Z"/><path d="M4 5v17m4-16h8m-8 4h8"/></svg><strong>القرآن الكريم</strong><span>السور والآيات</span></div>
+<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M8 8l8 8"/></svg><strong>الأذكار اليومية</strong><span>الصباح والمساء والنوم</span></div>
+<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V11l7-6 7 6v10M9 21v-7h6v7M2 11h20"/></svg><strong>مواقيت الصلاة</strong><span>حسب موقعك الجغرافي</span></div>
+<div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3 4 8v5c0 5 4 7 8 8 4-1 8-3 8-8V8Z"/><path d="m8 13 3 3 5-6"/></svg><strong>تعلم الصلاة</strong><span>الوضوء وخطوات الصلاة</span></div>
+</div>
+</section>
+<section class="about">
+<h2>كل ذكر يقرّبك إلى الطمأنينة</h2>
+<p>صُمّم أذكارك ليكون رفيقاً بسيطاً في يومك، يساعدك على المحافظة على الأذكار وقراءة القرآن وتعلّم العبادات.</p>
+</section>
+</main>
+<footer>أذكارك © 2026 · اللهم اجعله عملاً نافعاً</footer>
+<script>
+let deferredPrompt=null;
+const btn=document.getElementById('installBtn');
+const label=document.getElementById('btnText');
+const hint=document.getElementById('hint');
+const notice=document.getElementById('notice');
+const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+function message(text){
+ notice.textContent=text;
+ notice.classList.add('show');
+}
+if(standalone){
+ label.textContent='التطبيق مثبت بالفعل';
+ btn.disabled=true;
+ hint.textContent='يمكنك فتح أذكارك من شاشة هاتفك الرئيسية.';
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();
+ deferredPrompt=event;
+ if(!standalone){btn.disabled=false;label.textContent='تثبيت تطبيق أذكارك';hint.textContent='اضغط هنا لبدء التثبيت على هاتفك.'}
+});
+window.addEventListener('appinstalled',()=>{
+ deferredPrompt=null;
+ label.textContent='تم تثبيت أذكارك';
+ btn.disabled=true;
+ message('تم تثبيت التطبيق بنجاح. ستجده الآن على شاشة هاتفك.');
+});
+btn.addEventListener('click',async()=>{
+ if(standalone){message('أذكارك مثبت بالفعل على جهازك.');return}
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  const choice=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  if(choice&&choice.outcome==='accepted'){
+   label.textContent='جارٍ تثبيت التطبيق...';
+   message('شكراً لك! أكمل خطوات التثبيت التي يعرضها المتصفح.');
+  }else{
+   message('لم يتم التثبيت. يمكنك المحاولة مرة أخرى متى شئت.');
+  }
+  return;
+ }
+ const ua=navigator.userAgent;
+ if(/iphone|ipad|ipod/i.test(ua)){
+  message('لتثبيت أذكارك: اضغط زر المشاركة في Safari، ثم اختر «إضافة إلى الشاشة الرئيسية».');
+ }else{
+  message('إذا لم يظهر خيار التثبيت، افتح قائمة Chrome ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+ }
+});
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
