@@ -39,25 +39,41 @@ input,select{background:var(--bg);color:var(--text);border:1px solid var(--line)
 .prayer-row{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid var(--line)}
 .illustration{height:155px;border-radius:16px;background:linear-gradient(145deg,#e8f1e7,#d2e4d5);display:grid;place-items:center;overflow:hidden;margin:12px 0}
 body.dark .illustration{background:#263d32}
-.figure{position:relative;width:65px;height:105px}
-.figure:before{content:"";position:absolute;width:42px;height:42px;background:#b98e69;border-radius:50%;top:0;left:11px}
-.figure:after{content:"";position:absolute;top:38px;left:4px;width:57px;height:65px;background:#f6f1df;border-radius:22px 22px 7px 7px}
+.step-art{width:min(190px,80%);height:125px;display:block;color:#08765a}
 footer{text-align:center;padding:30px;color:var(--muted);font-size:12px}
 .hidden{display:none!important}
 a{color:var(--primary)}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Athkarak 1.1 - unified inline SVG icon system */
+.svg-icon{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;color:var(--gold);margin-inline:3px}
+.svg-icon svg,.section-title svg{width:27px;height:27px;vertical-align:middle}
+.brand-mark{display:inline-flex;vertical-align:middle;color:#e5ca83}
+.brand-mark svg{width:25px;height:25px}
+.hero p svg{width:19px;height:19px}
+.btn svg{vertical-align:middle}
+.water-art svg{width:75px;height:75px}
+.section-title svg{color:var(--gold)}
+.tile .svg-icon{margin-bottom:8px}
+.tile .svg-icon svg{width:31px;height:31px}
+.step-art{max-width:100%}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card,.tile{transition:transform .2s ease,box-shadow .2s ease}
+.tile:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <header>
 <div class="top">
-<div class="brand">☾ أذكارك <small>رفيقك إلى الطمأنينة</small></div>
-<button class="btn secondary" id="install" hidden>＋ تثبيت التطبيق</button>
+<div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></span> أذكارك <small>رفيقك إلى الطمأنينة</small></div>
+<button class="btn secondary" id="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" width="18" height="18"><path d="M12 5v14M5 12h14"/></svg> تثبيت التطبيق</button>
 </div>
 <div class="hero">
 <div id="date">أهلاً بك في أذكارك</div>
 <h1>اذكر الله تطمئن القلوب</h1>
-<p>اجعل لسانك رطباً بذكر الله 🌿</p>
+<p>اجعل لسانك رطباً بذكر الله <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-7 10-16Z"/><path d="M3 21c4-6 8-9 14-13"/></svg></p>
 </div>
 </header>
 <main class="container">
@@ -72,7 +88,7 @@ a{color:var(--primary)}
 </nav>
 
 <section id="home">
-<div class="section-title">مرحباً بك 🌙</div>
+<div class="section-title">مرحباً بك <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></div>
 <div class="card">
 <div class="muted">قال الله تعالى</div>
 <div class="arabic">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
@@ -80,19 +96,19 @@ a{color:var(--primary)}
 </div>
 <div class="section-title">أقسام التطبيق</div>
 <div class="grid">
-<div class="card tile" onclick="go('adhkar')"><span class="emoji">📿</span><strong>الأذكار اليومية</strong><span class="muted">الصباح والمساء والنوم</span></div>
-<div class="card tile" onclick="go('quran')"><span class="emoji">📖</span><strong>القرآن الكريم</strong><span class="muted">السور والآيات</span></div>
-<div class="card tile" onclick="go('prayer')"><span class="emoji">🕌</span><strong>مواقيت الصلاة</strong><span class="muted">اعرف أوقات صلاتك</span></div>
-<div class="card tile" onclick="go('learn')"><span class="emoji">🤲</span><strong>تعلم الصلاة</strong><span class="muted">خطوات الوضوء والصلاة</span></div>
-<div class="card tile" onclick="go('hadith')"><span class="emoji">✨</span><strong>الحديث الشريف</strong><span class="muted">أحاديث نبوية</span></div>
-<div class="card tile" onclick="go('settings')"><span class="emoji">⚙️</span><strong>الإعدادات</strong><span class="muted">المظهر والتواصل</span></div>
+<div class="card tile" onclick="go('adhkar')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7a5 5 0 1 0 5 5"/><circle cx="12" cy="12" r="1"/><path d="M16 3h.01M19 5h.01M21 9h.01"/></svg></span><strong>الأذكار اليومية</strong><span class="muted">الصباح والمساء والنوم</span></div>
+<div class="card tile" onclick="go('quran')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22Z"/><path d="M4 5.5V22M8 6h8M8 10h8M8 14h6"/></svg></span><strong>القرآن الكريم</strong><span class="muted">السور والآيات</span></div>
+<div class="card tile" onclick="go('prayer')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M3 21h18M5 21V11h14v10M3 11h18L12 5 3 11Z"/><path d="M12 5V2M9 14v7M15 14v7M2 11V8M22 11V8"/></svg></span><strong>مواقيت الصلاة</strong><span class="muted">اعرف أوقات صلاتك</span></div>
+<div class="card tile" onclick="go('learn')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M7 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v7c0 5-3 8-8 8-3 0-5-2-7-5l-2-3a2 2 0 0 1 3-2l2 2"/></svg></span><strong>تعلم الصلاة</strong><span class="muted">خطوات الوضوء والصلاة</span></div>
+<div class="card tile" onclick="go('hadith')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></span><strong>الحديث الشريف</strong><span class="muted">أحاديث نبوية</span></div>
+<div class="card tile" onclick="go('settings')"><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.5-.9l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.5-.9l.3-1.9h3l.3 1.9a8 8 0 0 1 1.5.9l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 1.7Z"/></svg></span><strong>الإعدادات</strong><span class="muted">المظهر والتواصل</span></div>
 </div>
 <div class="section-title">مواقيت الصلاة</div>
 <div class="card" id="homePrayer">اضغط على قسم الصلاة لمعرفة المواقيت حسب موقعك.</div>
 </section>
 
 <section id="adhkar" class="hidden">
-<div class="section-title">الأذكار 🌿</div>
+<div class="section-title">الأذكار <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-7 10-16Z"/><path d="M3 21c4-6 8-9 14-13"/></svg></div>
 <div class="tabs" id="zikrTabs">
 <button class="active" data-kind="morning">الصباح</button>
 <button data-kind="evening">المساء</button>
@@ -103,7 +119,7 @@ a{color:var(--primary)}
 </section>
 
 <section id="quran" class="hidden">
-<div class="section-title">القرآن الكريم 📖</div>
+<div class="section-title">القرآن الكريم <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22Z"/><path d="M4 5.5V22M8 6h8M8 10h8M8 14h6"/></svg></div>
 <p class="muted">اختر سورة لقراءة آياتها. يلزم الاتصال بالإنترنت لتحميل النص.</p>
 <input id="surahSearch" placeholder="ابحث عن سورة..." style="width:100%">
 <div id="surahList" class="grid" style="margin-top:12px">جارٍ تحميل السور...</div>
@@ -111,7 +127,7 @@ a{color:var(--primary)}
 </section>
 
 <section id="prayer" class="hidden">
-<div class="section-title">مواقيت الصلاة 🕌</div>
+<div class="section-title">مواقيت الصلاة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M3 21h18M5 21V11h14v10M3 11h18L12 5 3 11Z"/><path d="M12 5V2M9 14v7M15 14v7M2 11V8M22 11V8"/></svg></div>
 <div class="card">
 <p>اعرض المواقيت وفق موقعك الجغرافي.</p>
 <button class="btn" onclick="loadPrayer()">تحديد موقعي وحساب المواقيت</button>
@@ -121,10 +137,10 @@ a{color:var(--primary)}
 </section>
 
 <section id="learn" class="hidden">
-<div class="section-title">تعلم الوضوء والصلاة 🤲</div>
+<div class="section-title">تعلم الوضوء والصلاة <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M7 12V6a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v8-5a2 2 0 0 1 4 0v7c0 5-3 8-8 8-3 0-5-2-7-5l-2-3a2 2 0 0 1 3-2l2 2"/></svg></div>
 <div class="card">
 <h3>كيفية الوضوء</h3>
-<div class="illustration"><div style="font-size:55px">💧 🚿</div></div>
+<div class="illustration"><div class="svg-icon water-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" width="70" height="70"><path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13Z"/><path d="M9 16a3 3 0 0 0 3 3"/></svg></div></div>
 <ol>
 <li>النية والتسمية.</li><li>غسل الكفين ثلاثاً.</li>
 <li>المضمضة والاستنشاق.</li><li>غسل الوجه ثلاثاً.</li>
@@ -137,14 +153,14 @@ a{color:var(--primary)}
 </section>
 
 <section id="hadith" class="hidden">
-<div class="section-title">من الحديث الشريف ✨</div>
+<div class="section-title">من الحديث الشريف <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></svg></div>
 <div class="card item"><div class="arabic">«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ»</div><p class="note">رواه البخاري ومسلم</p></div>
 <div class="card item"><div class="arabic">«مَنْ لا يَرْحَمُ لا يُرْحَمُ»</div><p class="note">رواه البخاري ومسلم</p></div>
 <div class="card item"><div class="arabic">«الكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ»</div><p class="note">رواه البخاري ومسلم</p></div>
 </section>
 
 <section id="settings" class="hidden">
-<div class="section-title">الإعدادات ⚙️</div>
+<div class="section-title">الإعدادات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.5 2.6-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.9h-3l-.3-1.9a8 8 0 0 1-1.5-.9l-1.7.7-1.5-2.6 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.5-2.6 1.7.7a8 8 0 0 1 1.5-.9l.3-1.9h3l.3 1.9a8 8 0 0 1 1.5.9l1.7-.7 1.5 2.6-1.4 1.1a8 8 0 0 1 0 1.7Z"/></svg></div>
 <div class="card">
 <h3>المظهر والثيمات</h3>
 <select id="theme">
@@ -159,7 +175,7 @@ a{color:var(--primary)}
 <div class="card" style="margin-top:12px">
 <h3>عن التطبيق</h3>
 <p>أذكارك - تطبيق إسلامي يساعدك على الذكر وقراءة القرآن وتعلم الصلاة.</p>
-<p class="muted">الإصدار 1.0</p>
+<p class="muted">الإصدار 1.1</p>
 </div>
 </section>
 </main>
@@ -274,7 +290,7 @@ const steps=[
 ];
 steps.forEach((s,i)=>{
 let d=document.createElement('div');d.className='card item';
-d.innerHTML=`<div class="row"><strong>${i+1}. ${s[0]}</strong><span>🌿</span></div><div class="illustration"><div class="figure"></div></div><p>${s[1]}</p>`;
+d.innerHTML=`<div class="row"><strong>${i+1}. ${s[0]}</strong><span class="svg-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-7 10-16Z"/><path d="M3 21c4-6 8-9 14-13"/></svg></span></div><div class="illustration"><svg class="step-art" viewBox="0 0 180 130" role="img" aria-label="رسم توضيحي مبسط للصلاة"><path d="M25 108h130" stroke="currentColor" stroke-width="2" opacity=".35"/><path d="M90 24c-13 0-20 9-20 21v12h40V45c0-12-7-21-20-21Z" fill="#c9a65a" opacity=".75"/><path d="M70 55 48 79l15 12 27-24 27 24 15-12-22-24" fill="#08765a" opacity=".8"/><path d="M48 79 35 105h110l-13-26" fill="#08765a" opacity=".55"/><path d="M90 24v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><p>${s[1]}</p>`;
 $('steps').append(d);
 });
 $('theme').onchange=e=>{document.body.className=e.target.value;localStorage.theme=e.target.value};
