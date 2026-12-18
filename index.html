@@ -62,6 +62,97 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .tile:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* athkarak-islamic-art-v12 */
+header{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ background:
+   radial-gradient(ellipse at 50% 110%,rgba(20,151,111,.35),transparent 58%),
+   linear-gradient(145deg,#052f27 0%,#07513f 52%,#08765a 100%);
+}
+.islamic-art{
+ position:absolute;
+ inset:0;
+ z-index:0;
+ pointer-events:none;
+ opacity:.78;
+}
+.islamic-art svg{width:100%;height:100%;display:block}
+header>.top,header>.hero{
+ position:relative;
+ z-index:1;
+}
+.lantern{
+ transform-box:fill-box;
+ transform-origin:top center;
+ animation:athkarak-swing 5s ease-in-out infinite alternate;
+}
+.lantern-two{animation-delay:-2.5s}
+@keyframes athkarak-swing{
+ from{transform:rotate(-3deg)}
+ to{transform:rotate(3deg)}
+}
+body{
+ background-image:
+  radial-gradient(circle at 10% 15%,rgba(201,166,90,.055) 1px,transparent 2px),
+  radial-gradient(circle at 90% 80%,rgba(201,166,90,.055) 1px,transparent 2px);
+ background-size:32px 32px,38px 38px;
+}
+#home>.card:first-of-type{
+ position:relative;
+ overflow:hidden;
+ border:1px solid rgba(201,166,90,.48);
+ border-radius:24px;
+ background:
+  linear-gradient(145deg,var(--card),var(--card)),
+  repeating-linear-gradient(45deg,transparent 0 9px,rgba(201,166,90,.08) 9px 10px);
+ box-shadow:0 8px 28px rgba(40,65,45,.055);
+}
+#home>.card:first-of-type:before{
+ content:"";
+ position:absolute;
+ inset:7px;
+ border:1px solid rgba(201,166,90,.28);
+ border-radius:18px;
+ pointer-events:none;
+}
+#home>.card:first-of-type:after{
+ content:"✧";
+ position:absolute;
+ top:8px;
+ left:15px;
+ color:var(--gold);
+ font-size:25px;
+ pointer-events:none;
+}
+.section-title{
+ position:relative;
+ padding-inline-start:9px;
+}
+.section-title:before{
+ content:"";
+ position:absolute;
+ right:0;
+ top:12%;
+ height:76%;
+ width:3px;
+ border-radius:5px;
+ background:linear-gradient(transparent,var(--gold),transparent);
+ opacity:.7;
+}
+.card{
+ box-shadow:0 5px 20px rgba(34,65,48,.045);
+}
+.tile{
+ border-color:rgba(201,166,90,.19);
+}
+@media(prefers-reduced-motion:reduce){
+ .lantern{animation:none!important}
+ *,*::before,*::after{scroll-behavior:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -75,6 +166,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <h1>اذكر الله تطمئن القلوب</h1>
 <p>اجعل لسانك رطباً بذكر الله <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" ><path d="M20 4C10 4 5 8 5 15a5 5 0 0 0 5 5c7 0 11-7 10-16Z"/><path d="M3 21c4-6 8-9 14-13"/></svg></p>
 </div>
+
+<div class="islamic-art" aria-hidden="true">
+<svg viewBox="0 0 360 250" preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="athkarak-islamic-pattern" width="48" height="48"
+          patternUnits="userSpaceOnUse">
+  <path d="M24 2 30 18 46 24 30 30 24 46 18 30 2 24 18 18Z"
+        fill="none" stroke="#e8cb83" stroke-width=".7" opacity=".35"/>
+  <circle cx="24" cy="24" r="5" fill="none"
+          stroke="#e8cb83" stroke-width=".6" opacity=".3"/>
+ </pattern>
+ <linearGradient id="athkarak-gold" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#fff0b8"/>
+  <stop offset="1" stop-color="#c99c4d"/>
+ </linearGradient>
+</defs>
+<rect width="360" height="250" fill="url(#athkarak-islamic-pattern)" opacity=".55"/>
+<g fill="none" stroke="url(#athkarak-gold)" stroke-width="1.8"
+   stroke-linecap="round" stroke-linejoin="round">
+ <g class="lantern lantern-one">
+  <path d="M52 0V30"/>
+  <path d="M43 30h18l-3 9H46Z"/>
+  <path d="M44 39 39 55l13 22 13-22-5-16Z" fill="#e7c77e" fill-opacity=".12"/>
+  <path d="M39 55h26M43 64h18M52 77v7"/>
+  <path d="M48 45h8l3 10-7 13-7-13Z" fill="#e7c77e" fill-opacity=".16"/>
+ </g>
+ <g class="lantern lantern-two">
+  <path d="M305 0V48"/>
+  <path d="M296 48h18l-3 9h-12Z"/>
+  <path d="m297 57-5 16 13 22 13-22-5-16Z"
+        fill="#e7c77e" fill-opacity=".12"/>
+  <path d="M292 73h26M296 82h18M305 95v7"/>
+  <path d="M301 63h8l3 10-7 13-7-13Z"
+        fill="#e7c77e" fill-opacity=".16"/>
+ </g>
+ <g transform="translate(180 48)" opacity=".85">
+  <path d="M12 0a20 20 0 1 0 18 29A17 17 0 0 1 12 0Z"
+        fill="url(#athkarak-gold)" stroke="none"/>
+  <path d="M40 8v8m-4-4h8" stroke-width="1.2"/>
+ </g>
+</g>
+</svg>
+</div>
+
 </header>
 <main class="container">
 <nav class="tabs" id="tabs">
@@ -175,7 +311,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="card" style="margin-top:12px">
 <h3>عن التطبيق</h3>
 <p>أذكارك - تطبيق إسلامي يساعدك على الذكر وقراءة القرآن وتعلم الصلاة.</p>
-<p class="muted">الإصدار 1.1</p>
+<p class="muted">الإصدار 1.2</p>
 </div>
 </section>
 </main>
