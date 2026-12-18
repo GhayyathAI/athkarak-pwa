@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" role="img" aria-label="هيئة الصلاة دون ملامح للوجه">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#e8f4ee"/>
+  <stop offset="1" stop-color="#fbf5e7"/>
+ </linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#087b58"/>
+  <stop offset="1" stop-color="#064b3b"/>
+ </linearGradient>
+</defs>
+<rect x="5" y="5" width="350" height="240" rx="28" fill="url(#bg)"/>
+<path d="M30 220 Q180 185 330 220" fill="none" stroke="#d5b66c" stroke-width="2" opacity=".65"/>
+<circle cx="222" cy="103" r="22" fill="#c58c61"/>
+<path d="M198 112 Q166 119 130 142 L115 162 Q151 170 184 147 L224 128Z" fill="url(#green)"/>
+<path d="M132 145 L108 188 M149 139 L132 190" stroke="#087b58" stroke-width="13" stroke-linecap="round"/>
+<path d="M119 163 L85 174 M135 160 L103 184" stroke="#c58c61" stroke-width="9" stroke-linecap="round"/>
+<path d="M175 149 L169 215 M194 137 L207 215" stroke="#c58c61" stroke-width="15" stroke-linecap="round"/>
+<path d="M154 220 H181 M196 220 H222" stroke="#604735" stroke-width="9" stroke-linecap="round"/>
+</svg>

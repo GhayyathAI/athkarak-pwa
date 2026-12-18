@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" role="img" aria-label="travel">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#e8f4ee"/>
+  <stop offset="1" stop-color="#fbf5e7"/>
+ </linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#087b58"/>
+  <stop offset="1" stop-color="#064b3b"/>
+ </linearGradient>
+</defs>
+<rect x="5" y="5" width="350" height="240" rx="28" fill="url(#bg)"/>
+<path d="M30 220 Q180 185 330 220" fill="none" stroke="#d5b66c" stroke-width="2" opacity=".65"/>
+<path d="M100 90 Q180 30 260 90 V180 Q180 220 100 180Z" fill="#087b58"/><path d="M130 105 H230 V165 H130Z" fill="#f6e9c9"/><path d="M180 105 V165 M130 135 H230" stroke="#d5b66c" stroke-width="5"/><circle cx="180" cy="65" r="15" fill="#d5b66c"/>
+</svg>

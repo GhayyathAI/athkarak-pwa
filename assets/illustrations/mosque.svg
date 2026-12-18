@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 250" role="img" aria-label="mosque">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#e8f4ee"/>
+  <stop offset="1" stop-color="#fbf5e7"/>
+ </linearGradient>
+ <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#087b58"/>
+  <stop offset="1" stop-color="#064b3b"/>
+ </linearGradient>
+</defs>
+<rect x="5" y="5" width="350" height="240" rx="28" fill="url(#bg)"/>
+<path d="M30 220 Q180 185 330 220" fill="none" stroke="#d5b66c" stroke-width="2" opacity=".65"/>
+<path d="M75 190 V116 Q180 10 285 116 V190Z" fill="#087b58"/><path d="M140 190 V143 Q180 93 220 143 V190Z" fill="#e8f4ee"/><path d="M180 34 V10 M165 22 H195" stroke="#d5b66c" stroke-width="7" stroke-linecap="round"/><path d="M55 190 V95 H82 V190 M278 190 V95 H305 V190" fill="#0b6048"/><path d="M50 190 H310" stroke="#d5b66c" stroke-width="6"/>
+</svg>

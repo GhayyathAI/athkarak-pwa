@@ -154,6 +154,17 @@ body{
 }
 
 </style>
+
+<style id="athkarak-illustrations-style">
+.athkarak-illustration{display:block;width:100%;max-width:340px;height:auto;margin:12px auto 18px;border-radius:22px;object-fit:contain}
+.athkarak-prayer-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.athkarak-prayer-step{background:rgba(8,123,88,.055);border:1px solid rgba(213,182,108,.45);border-radius:18px;padding:10px;text-align:center}
+.athkarak-prayer-step img{width:100%;max-width:230px;height:auto;display:block;margin:auto}
+.athkarak-prayer-step strong{display:block;color:#087b58;margin:5px 0 2px;font-size:14px}
+@media(min-width:650px){.athkarak-prayer-guide{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.athkarak-illustration{animation:athkarakFade .45s ease-out}@keyframes athkarakFade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+
 </head>
 <body>
 <header>
@@ -450,4 +461,85 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;
 $('install').onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$('install').hidden=true}else alert('من قائمة المتصفح اختر إضافة إلى الشاشة الرئيسية.')};
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+
+<script id="athkarak-illustrations-script">
+(()=>{
+ const base='./assets/illustrations/';
+ const categoryImages={
+  morning:['morning.svg','أذكار الصباح'],
+  evening:['evening.svg','أذكار المساء'],
+  sleep:['sleep.svg','أذكار النوم'],
+  after:['after-prayer.svg','أذكار ما بعد الصلاة']
+ };
+ const sectionImages={
+  home:['morning.svg','أذكارك'],
+  quran:['quran.svg','القرآن الكريم'],
+  prayer:['mosque.svg','الصلاة'],
+  hadith:['quran.svg','الحديث الشريف'],
+  settings:['lantern.svg','إعدادات التطبيق']
+ };
+ function makeImage(file,alt,cls='athkarak-illustration'){
+  const img=document.createElement('img');
+  img.className=cls;img.src=base+file;img.alt=alt;img.loading='lazy';
+  img.decoding='async';return img;
+ }
+ function updateZikr(){
+  const list=document.getElementById('zikrList');
+  if(!list)return;
+  const active=document.querySelector('#zikrTabs [data-kind].active')||
+    document.querySelector('#zikrTabs [data-kind][aria-selected="true"]');
+  const kind=(window.__athkarakVisualKind)||(active&&active.dataset.kind)||
+    (document.querySelector('#zikrTabs [data-kind]')||{}).dataset?.kind||'morning';
+  const data=categoryImages[kind];if(!data)return;
+  let box=list.querySelector(':scope > .athkarak-illustration-box');
+  if(!box){box=document.createElement('div');box.className='athkarak-illustration-box';list.prepend(box);}
+  box.replaceChildren(makeImage(data[0],data[1]));
+ }
+ function addSectionArt(){
+  Object.entries(sectionImages).forEach(([id,data])=>{
+   const section=document.getElementById(id);
+   if(!section||section.querySelector('.athkarak-section-art'))return;
+   const box=document.createElement('div');box.className='athkarak-section-art';
+   box.append(makeImage(data[0],data[1]));section.append(box);
+  });
+ }
+ function addPrayerGuide(){
+  const section=document.getElementById('learn');
+  if(!section||section.querySelector('.athkarak-prayer-guide'))return;
+  const guide=document.createElement('div');guide.className='athkarak-prayer-guide';
+  const steps=[
+   ['prayer-qiyam.svg','القيام'],
+   ['prayer-ruku.svg','الركوع'],
+   ['prayer-sujood.svg','السجود'],
+   ['prayer-tashahhud.svg','التشهد']
+  ];
+  steps.forEach(([file,label])=>{
+    const card=document.createElement('div');card.className='athkarak-prayer-step';
+    card.append(makeImage(file,label,''));
+    const title=document.createElement('strong');title.textContent=label;
+    card.append(title);guide.append(card);
+  });
+  section.append(guide);
+ }
+ function init(){
+  addSectionArt();addPrayerGuide();updateZikr();
+  const tabs=document.getElementById('zikrTabs');
+  if(tabs&&!tabs.dataset.visualBound){
+   tabs.dataset.visualBound='1';
+   tabs.addEventListener('click',e=>{
+    const button=e.target.closest('[data-kind]');
+    if(button){window.__athkarakVisualKind=button.dataset.kind;requestAnimationFrame(updateZikr);}
+   });
+  }
+  const list=document.getElementById('zikrList');
+  if(list&&!list.dataset.visualObserver){
+   list.dataset.visualObserver='1';
+   new MutationObserver(updateZikr).observe(list,{childList:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
+
 </body></html>
