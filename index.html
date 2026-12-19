@@ -153,6 +153,52 @@ body{
  *,*::before,*::after{scroll-behavior:auto!important}
 }
 
+
+/* Athkarak visual refinement */
+.athkarak-illustration-box {
+  width:100%;
+  overflow:hidden;
+  border-radius:22px;
+  margin:14px auto;
+  background:linear-gradient(145deg,#f8f5e9,#e8f1e7 55%,#d9e9df);
+  border:1px solid rgba(194,161,91,.28);
+  box-shadow:0 8px 24px rgba(24,75,55,.07);
+}
+.athkarak-illustration {
+  display:block;
+  width:100%;
+  max-width:360px;
+  max-height:230px;
+  height:auto;
+  object-fit:contain;
+  margin:0 auto;
+  padding:8px;
+}
+.athkarak-prayer-step {
+  background:linear-gradient(145deg,#fbf8ef,#edf4ed);
+  border:1px solid rgba(194,161,91,.38);
+  border-radius:18px;
+  box-shadow:0 5px 16px rgba(24,75,55,.06);
+}
+.athkarak-prayer-step img {
+  display:block;
+  width:100%;
+  height:150px;
+  object-fit:contain;
+}
+body.dark .athkarak-illustration-box,
+body.dark .athkarak-prayer-step {
+  background:linear-gradient(145deg,#263d32,#1e3029);
+  border-color:rgba(213,182,108,.3);
+}
+@media(prefers-reduced-motion:reduce) {
+  .athkarak-illustration,
+  .athkarak-illustration-box img {
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
 </style>
 
 <style id="athkarak-illustrations-style">
